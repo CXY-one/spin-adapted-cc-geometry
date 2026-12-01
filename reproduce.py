@@ -12,23 +12,30 @@ import sys
 ROOT = Path(__file__).resolve().parent
 
 
-def run(command, *, cwd=ROOT):
+def run(command, *, cwd=ROOT, env=None):
     print('>', Path(command[0]).stem, *command[1:], flush=True)
-    subprocess.run(command, cwd=cwd, check=True)
+    subprocess.run(command, cwd=cwd, env=env, check=True)
 
 
 def lean_check():
     directory=ROOT/'lean'
     lake=shutil.which('lake') or str(Path.home()/'.elan'/'bin'/('lake.exe' if os.name=='nt' else 'lake'))
-    run([lake,'exe','cache','get'],cwd=directory)
-    run([lake,'--wfail','build'],cwd=directory)
+    env = os.environ.copy()
+    if os.name == 'nt' and (git := shutil.which('git')):
+        # Lake reads verbose tar output as UTF-8, including localized month names.
+        git_tools = Path(git).resolve().parent.parent / 'usr' / 'bin'
+        if (git_tools / 'tar.exe').is_file() and (git_tools / 'gzip.exe').is_file():
+            env['PATH'] = str(git_tools) + os.pathsep + env['PATH']
+            env['LC_ALL'] = 'C'
+    run([lake,'exe','cache','get'],cwd=directory,env=env)
+    run([lake,'--wfail','build'],cwd=directory,env=env)
     files=[f for f in directory.glob('*.lean') if f.name!='AxiomAudit.lean']
     declarations=set()
     for f in files:
         text=f.read_text(encoding='utf-8-sig')
         assert not re.search(r'\b(sorry|admit|native_decide|axiom)\b',text)
         declarations.update(re.findall(r'^theorem (\w+)',text,re.M))
-    output=subprocess.check_output([lake,'env','lean','AxiomAudit.lean'],cwd=directory,text=True,encoding='utf8')
+    output=subprocess.check_output([lake,'env','lean','AxiomAudit.lean'],cwd=directory,env=env,text=True,encoding='utf8')
     print(output,flush=True)
     audited=set()
     for name,axioms in re.findall(r"'SpinAdaptedCC\.(\w+)' depends on axioms: \[([^\]]*)\]",output):
