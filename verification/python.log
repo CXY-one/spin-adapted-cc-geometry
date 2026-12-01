@@ -1,0 +1,38 @@
+> python scripts/dimension_audit.py
+m,D,s,boundary_lower_bound,boundary_minus_D
+4,10,1,3,-7
+5,21,6,11,-10
+6,36,20,29,-7
+7,55,50,64,9
+> python scripts/m4_elimination.py
+dense degree 21 all simple, affine, full-rank pencil
+block degree 20 all simple, affine, full-rank pencil
+physical degree 20 all simple, affine, full-rank pencil
+> python scripts/check_geometry.py
+Fock and permanent tables agree; polarized identity on all 21 lowering coefficients
+m6 pencil has full rank over the entire energy line
+hyperplane point in six orbitals, Jacobian rank 17
+> python scripts/conic.py
+conic -772*w0**2 + 796*w0*w1 + 1004*w0*w2 - 84*w1**2 - 244*w1*w2 - 150*w2**2
+mod 101 base conic smooth; all 5-minors gcd=1, infinity rank 5; pencil controllable
+> python scripts/ccs_chern.py
+1 5 (31, 31)
+2 4 (41, 61)
+2 5 (231, 621)
+2 6 (1245, 6997)
+2 7 (6371, 84213)
+3 6 (3483, 41983)
+3 7 (47979, 3704387)
+> python scripts/ccs_dense.py
+4 [1, 4, 8, 16, 32] 61
+5 [1, 4, 16, 40, 80, 160, 320] 621
+6 [1, 4, 16, 64, 192, 448, 896, 1792, 3584] 6997
+7 [1, 4, 16, 64, 256, 864, 2368, 5376, 10752, 21504, 43008] 84213
+8 [1, 4, 16, 64, 256, 1024, 3712, 11520, 30208, 67584, 135168, 270336, 540672] 1060565
+> python scripts/ranks.py --check
+four 10
+orbit1 10
+orbit2 14
+orbit3 21
+jacFive 6
+jacSix 10
