@@ -74,7 +74,7 @@ def main():
     if args.lean_only:
         lean_check();return
     if args.only in (None,'python'):
-        for script in ['dimension_audit.py','m4_elimination.py','check_geometry.py','conic.py','ccs_chern.py','ccs_dense.py','ranks.py']:
+        for script in ['dimension_audit.py','m4_elimination.py','check_geometry.py','six_fiber.py','conic.py','ccs_chern.py','ccs_dense.py','ranks.py']:
             run([sys.executable,'scripts/'+script]+(['--check'] if script=='ranks.py' else []))
     if args.only in (None,'julia'):
         julia=shutil.which('julia') or 'julia'

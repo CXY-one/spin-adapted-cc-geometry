@@ -1,0 +1,25 @@
+> lake exe cache get
+No files to download
+Decompressing 6641 file(s)
+Unpacked in 161 ms
+Completed successfully!
+> lake --wfail build
+Build completed successfully.
+'SpinAdaptedCC.boundaryGap_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpinAdaptedCC.chooseTwoCast' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpinAdaptedCC.chooseThreeCast' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpinAdaptedCC.boundaryNarayana' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpinAdaptedCC.excessFive' depends on axioms: [propext]
+'SpinAdaptedCC.pureTriple' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpinAdaptedCC.pureSquare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpinAdaptedCC.four_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpinAdaptedCC.orbit1_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpinAdaptedCC.orbit2_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpinAdaptedCC.orbit3_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpinAdaptedCC.jacFive_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpinAdaptedCC.jacSix_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpinAdaptedCC.energyCofactor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpinAdaptedCC.degreeTwentyOneCoeff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpinAdaptedCC.lowDegree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpinAdaptedCC.mixedPlaneDet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpinAdaptedCC.exceptionalSection' depends on axioms: [propext, Quot.sound]

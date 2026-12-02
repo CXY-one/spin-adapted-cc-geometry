@@ -16,3 +16,5 @@ import SpinAdaptedCC
 #print axioms SpinAdaptedCC.energyCofactor
 #print axioms SpinAdaptedCC.degreeTwentyOneCoeff
 #print axioms SpinAdaptedCC.lowDegree
+#print axioms SpinAdaptedCC.mixedPlaneDet
+#print axioms SpinAdaptedCC.exceptionalSection

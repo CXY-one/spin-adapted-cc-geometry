@@ -2,6 +2,7 @@ import Mathlib
 import Cofactor
 import SpinRanks
 import Excitation
+import SixOrbital
 
 namespace SpinAdaptedCC
 

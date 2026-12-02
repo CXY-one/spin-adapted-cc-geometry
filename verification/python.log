@@ -12,6 +12,19 @@ physical degree 20 all simple, affine, full-rank pencil
 Fock and permanent tables agree; polarized identity on all 21 lowering coefficients
 m6 pencil has full rank over the entire energy line
 hyperplane point in six orbitals, Jacobian rank 17
+> python scripts/six_fiber.py
+rank A=0: rank L=0, degree-4 rank=495/495, stratum dimension <= 17
+rank A=1: rank L=6, degree-4 rank=330/330, stratum dimension <= 16
+rank A=2: rank L=8, degree-5 rank=792/792, stratum dimension <= 17
+rank A=3: rank L=10, degree-4 rank=210/210, stratum dimension <= 18
+rank A=4: rank L=10, degree-5 rank=792/792, stratum dimension <= 18
+two-plane Fock identity and five-parameter rank-three chart verified
+Jacobian ranks on the two rank-four and two exceptional components: 18,18,20,20
+hyperplane point in six orbitals, Jacobian rank 17
+hyperplane component: quadratic obstruction raises rank from 17 to 18
+physical energy infinity: paired-state identity on all 36 lowering amplitudes; squarefree degree-six discriminant, smooth (2,2) threefold of Veronese degree 32
+ordered incidence: 365120 - 217056 - 91136 = 56928; degree II = 28464
+degrees H=6752, I=400, II=28464; g19=481920; upper bounds g20=885951, dense=16067374, block/physical=15181424
 > python scripts/conic.py
 conic -772*w0**2 + 796*w0*w1 + 1004*w0*w2 - 84*w1**2 - 244*w1*w2 - 150*w2**2
 mod 101 base conic smooth; all 5-minors gcd=1, infinity rank 5; pencil controllable

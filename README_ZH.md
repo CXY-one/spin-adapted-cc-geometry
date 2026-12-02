@@ -5,7 +5,7 @@
 **耦合簇代数几何三部曲**：
 [无自旋四电子 CCD（FGNP，arXiv:2602.16580v2）](https://github.com/CXY-one/four-electron-ccd-conjectures) · [Grassmannian 图理想（BSS，arXiv:2310.15474）](https://github.com/CXY-one/bss-conjecture-14) · **自旋适配 RCCD 与 RCCS（本仓库）**
 
-[English Main Guide (`README.md`)](README.md) · [四电子 RCCD 完整证明 (`docs/CCD_ZH.md`)](docs/CCD_ZH.md) · [一般 RCCS 完整证明 (`docs/CCS_ZH.md`)](docs/CCS_ZH.md) · [大轨道边界分析 (`docs/PROOF_BOUNDARY_ZH.md`)](docs/PROOF_BOUNDARY_ZH.md) · [任意轨道数结式公式 (`docs/RESULTANT.md`)](docs/RESULTANT.md) · [文献与口径核对 (`docs/SOURCE_AUDIT.md`)](docs/SOURCE_AUDIT.md) · [完整复现日志 (`verification/reproduce.log`)](verification/reproduce.log)
+[English Main Guide (`README.md`)](README.md) · [四电子 RCCD 完整证明 (`docs/CCD_ZH.md`)](docs/CCD_ZH.md) · [一般 RCCS 完整证明 (`docs/CCS_ZH.md`)](docs/CCS_ZH.md) · [大轨道边界分析 (`docs/PROOF_BOUNDARY_ZH.md`)](docs/PROOF_BOUNDARY_ZH.md) · [任意轨道数结式公式 (`docs/RESULTANT.md`)](docs/RESULTANT.md) · [文献与口径核对 (`docs/SOURCE_AUDIT.md`)](docs/SOURCE_AUDIT.md) · [Python 核验日志](verification/python.log) · [Lean 核验日志](verification/lean.log) · [含 Julia 的历史全流程日志](verification/reproduce.log)
 
 ---
 
@@ -37,10 +37,12 @@
 | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :--- |
 | **$4$**（$n=8$） | $10 / 1$ | $9$（不可约） | **$2$** | **$21$** | **$20$** | **$20$** | **是**（光滑二次超曲面、正规、CM） |
 | **$5$**（$n=10$） | $21 / 6$ | $15$（不可约） | **$64$** | **$1087$** | **$1024$** | **$998$** | **是**（素完全交、正规、CM） |
-| **$6$**（$n=12$） | $36 / 20$ | $\ge 18$ | **严格小于 $2^{20}$** | $\le 18{,}874{,}366$ | 尚未确定 | $998$ 至 $17{,}825{,}792$ | **否**（三维虚轨道超平面族导致无穷远出现多余分支） |
+| **$6$**（$n=12$） | $36 / 20$ | **18**（五支） | $\le 885{,}951$ | $\le 16{,}067{,}374$ | $\le 15{,}181{,}424$ | $998$ 至 $15{,}181{,}424$ | **否** |
 | **$\ge 7$**（$n \ge 14$） | $D(m) / s(m)$ | $\ge \binom{m-1}{2}$ | 尚未确定 | 尚未确定 | 尚未确定 | 尚未确定 | **否**（单占据轨道子空间 $L_1$ 导致无穷远出现多余分支） |
 
-> **关于 $m \ge 6$ 的未决问题**：六轨道零纤维的完整分解、非完全交区（$m \ge 6$）的精确射影次数、正规性与 CM 性质，以及六轨道的精确物理 RCCD 解数目前仍未解决。原文针对 $m = 6$（全电子 $\mathrm{LiH}$ 与冻核 $\mathrm{H_2O}$）跑了两次数值单值群（monodromy）求解，分别得到 $11{,}920{,}113$ 和 $11{,}920{,}154$ 个解（相差 $41$ 个），但均未附带完备性证明，因此目前还不能据此断定漏解的确切个数。表中六轨道的严格下界 $998$ 来自五轨道认证解的延拓；此外，[docs/RESULTANT.md](docs/RESULTANT.md) 给出了适用于任意 $m$ 的有限结式公式，但 $m \ge 6$ 的具体整数尚未算出。
+**六轨道零纤维有五个不可约分支**，维数依次为 $18,18,18,16,16$。三支最高维分支的约化射影次数为 $6752,400,28464$。超平面分支在一般点有二重结构，所以第 19 个混合次数恰为 $2^{19}-2\cdot6752-400-28464=481920$。一般稠密与仅设 $H_{04}=0$ 的分块解数分别为 $1006207+17b$ 和 $1006208+16b$，其中 $b=g_{20}=\deg V$。[六轨道证明](docs/SIX_FIBER_ZH.md) · [28,464 的交数计算](docs/SIX_DEGREE_II_ZH.md)
+
+**仍待解决的量**包括 $b$ 的精确整数、物理能量无穷远处的过剩贡献，以及非完全交范围的正规性与 Cohen–Macaulay 性。物理边界已确定包含一个光滑三维簇，配对态嵌入下次数为 32。原文两次 monodromy 得到 $11{,}920{,}113$ 和 $11{,}920{,}154$ 个解，仍无法判定各自漏了多少个。表中下界 998 来自五轨道认证解的延拓。[原文第 5.3–5.4 节](https://arxiv.org/html/2601.16646v3)
 
 ---
 
@@ -107,14 +109,16 @@ $$
 
 > **透明度说明**：与姊妹仓库 [four-electron-ccd-conjectures](https://github.com/CXY-one/four-electron-ccd-conjectures) 一致，本项目采用**“高阶复代数几何书面证明 + Lean 4.19.0 机器认证有限证书 + Python / Julia 精确认证”**的混合验证路线，**并非**将高度定理、Serre 正规性、Fulton 过剩相交公式或 Grassmannian 等变局部化端到端形式化进 Lean 4。所有研究结果**尚未经过独立同行评议**。
 
-Lean 工程中的 **16 项公开定理**均在 `Lean 4.19.0` + `mathlib v4.19.0` 下以 `lake --wfail build` 零警告、零 `sorry` 通过编译，仅依赖三个标准公理（`propext`、`Classical.choice`、`Quot.sound`）。
+Lean 工程中的 **18 项公开定理**均在 `Lean 4.19.0` + `mathlib v4.19.0` 下以 `lake --wfail build` 零警告、零 `sorry` 通过编译，仅依赖三个标准公理（`propext`、`Classical.choice`、`Quot.sound`）。
 
 | 验证层级 | 承担的核验内容 | 关键文件 |
 | :--- | :--- | :--- |
-| **Lean 4.19.0**（16 条公理审计定理） | PSS 三次商环中单占据三次项及 $L_1$ 双激发平方恒为零；自然数二项式形式下任意 $m \ge 7$ 的严格维数不等式；6 个关键有理矩阵的精确秩（$m=4$ 秩 10、$m=5$ 三条轨道秩 10/14/21 与零纤维雅可比秩 6、$m=6$ 雅可比秩 10）；能量束伴随恒等式、21 次首项系数与过剩整数运算 `998` | [lean/Excitation.lean](lean/Excitation.lean)、[lean/SpinAdaptedCC.lean](lean/SpinAdaptedCC.lean)、[lean/SpinRanks.lean](lean/SpinRanks.lean)、[lean/Cofactor.lean](lean/Cofactor.lean)、[lean/AxiomAudit.lean](lean/AxiomAudit.lean) |
+| **Lean 4.19.0**（18 条公理审计定理） | PSS 三次商环中单占据三次项及 $L_1$ 双激发平方恒为零；自然数二项式形式下任意 $m \ge 7$ 的严格维数不等式；6 个关键有理矩阵的精确秩（$m=4$ 秩 10、$m=5$ 三条轨道秩 10/14/21 与零纤维雅可比秩 6、$m=6$ 雅可比秩 10）；能量束伴随恒等式、21 次首项系数与过剩整数运算 `998` | [lean/Excitation.lean](lean/Excitation.lean)、[lean/SpinAdaptedCC.lean](lean/SpinAdaptedCC.lean)、[lean/SpinRanks.lean](lean/SpinRanks.lean)、[lean/Cofactor.lean](lean/Cofactor.lean)、[lean/AxiomAudit.lean](lean/AxiomAudit.lean) |
 | **Python 精确代数**（SymPy / python-flint） | 费米 CAR 符号与 Gram 投影、Fock 表与 PSS 永久式表逐项核对、四轨道三族有理单变量消元（`21 / 20 / 20`）与互素性、21 个降激发系数的极化恒等式、六轨道超平面零点（雅可比秩 17）、模 101 光滑曲线全曲线秩 5 及 PBH 可控性、RCCS 精确局部化与 Segre 推前求和 | [scripts/fock.py](scripts/fock.py)、[scripts/m4_elimination.py](scripts/m4_elimination.py)、[scripts/check_geometry.py](scripts/check_geometry.py)、[scripts/conic.py](scripts/conic.py)、[scripts/hyperplane.py](scripts/hyperplane.py)、[scripts/ccs_chern.py](scripts/ccs_chern.py)、[scripts/ranks.py](scripts/ranks.py) |
 | **Julia 区间算术**（`HomotopyContinuation.jl`） | 在精确二进有理算例上用 Krawczyk 区间算术隔离并认证互异非奇异解的下界：$m=4$（`20`、`20`）、$m=5$（`1024`、`998`）及 RCCS `(2,4)`、`(2,5)`、`(2,6)`、`(3,6)` | [experiments/lifted.jl](experiments/lifted.jl)、[experiments/ccs_physical.jl](experiments/ccs_physical.jl)、[experiments/ccs_dense.jl](experiments/ccs_dense.jl) |
 | **书面代数几何证明** | 物理模型到张量与 $\mathrm{GL}_3$ 轨道的识别、高度定理 / 正则序列 / Serre $R_1+S_2$ 正规性、$m=6$ 变动超平面族与极小生成元非完全交证明、Birkhoff–Grothendieck 全局生成与 Fulton 过剩相交（`48 - 22 = 26`）、任意尺寸结式公式、Grassmannian 逐层余秩吹起与 Bott 局部化 | [docs/CCD_ZH.md](docs/CCD_ZH.md)、[docs/CCS_ZH.md](docs/CCS_ZH.md)、[docs/PROOF_BOUNDARY_ZH.md](docs/PROOF_BOUNDARY_ZH.md)、[docs/RESULTANT.md](docs/RESULTANT.md) |
+
+六轨道五分支分类、两次吹起及过剩几何采用书面证明。Lean 验证二平面行列式变换和五参数秩三正规形的截面恒等式。Python 与 FLINT 重建五个满秩 Macaulay 切片、各支的雅可比和二阶阻碍、物理二次型束的判别式及有理数局部化求和。[Lean 恒等式](lean/SixOrbital.lean) · [六轨道证书](scripts/six_fiber.py) · [II 支交数](scripts/six_partial_transpose.py)
 
 ---
 
@@ -129,6 +133,7 @@ Lean 工程中的 **16 项公开定理**均在 `Lean 4.19.0` + `mathlib v4.19.0`
 ├── Project.toml / Manifest.toml      # 锁定的 Julia 1.11 依赖（HomotopyContinuation 2.24.1）
 ├── docs/
 │   ├── CCD_ZH.md / CCD.md            # 四电子 RCCD 完全交判定与三种哈密顿量解数证明
+│   ├── SIX_FIBER* / SIX_DEGREE_II*   # 六轨道五分支、分支次数与物理边界
 │   ├── CCS_ZH.md / CCS.md            # 一般 (k,m) RCCS 证明与有限局部化公式
 │   ├── PROOF_BOUNDARY_ZH.md / .md    # 大轨道（m ≥ 7）边界分析与极小生成元证明
 │   ├── RESULTANT.md                  # 任意尺寸非完全交范围的有限结式公式
@@ -137,11 +142,12 @@ Lean 工程中的 **16 项公开定理**均在 `Lean 4.19.0` + `mathlib v4.19.0`
 │   ├── Excitation.lean               # PSS 三次商环与单占据子空间平方为零
 │   ├── SpinAdaptedCC.lean            # Narayana 维数不等式与过剩相交算术
 │   ├── SpinRanks.lean                # 有理矩阵精确秩的分裂分解证书
+│   ├── SixOrbital.lean               # 二平面行列式与秩三正规形的截面恒等式
 │   ├── Cofactor.lean                 # 能量束伴随核向量与 21 次首项系数
-│   └── AxiomAudit.lean               # 覆盖全部 16 条公开定理的公理审计入口
+│   └── AxiomAudit.lean               # 覆盖全部 18 条公开定理的公理审计入口
 ├── scripts/                          # Python 精确代数与有限域证书脚本
 ├── experiments/                      # Julia HomotopyContinuation 区间认证脚本
-└── verification/                     # 已归档复现日志（python.log、reproduce.log）
+└── verification/                     # 当前 Python、Lean 核验及历史全流程日志
 ```
 
 **一键复现**（需安装 Python 3.10+、Julia 1.11 与 Lean 4.19.0 的 `lake`；首次运行需联网获取 mathlib 缓存与 Julia 依赖）：
@@ -156,7 +162,7 @@ python reproduce.py
 ```powershell
 python reproduce.py --only python   # 仅跑 Python (SymPy / FLINT) 精确代数与过剩曲线证书
 python reproduce.py --only julia    # 仅跑 Julia Krawczyk 区间算术根认证（含五轨道 998 根）
-python reproduce.py --only lean     # 仅编译 Lean 4.19 工程并审计全部 16 条公开定理
+python reproduce.py --only lean     # 仅编译 Lean 4.19 工程并审计全部 18 条公开定理
 ```
 
 注：`experiments/lifted.jl` 利用抬升四激发坐标与双齐次分组，五轨道完整稠密启动仅需追踪 `1,408` 条路径。
