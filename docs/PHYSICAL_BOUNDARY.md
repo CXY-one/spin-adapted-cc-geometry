@@ -79,7 +79,7 @@ The exceptional part at $t=0$ also excludes invertible $L_y$ for general paramet
 
 ### Two equations for the singular pairing
 
-Fix a virtual volume form. In lexicographic bivector order let $J$ be the Klein pairing with complementary entries $J_{16}=1,J_{25}=-1,J_{34}=1$ and their transposes. The Gram matrix $G_2L_y$ represents the symmetric bilinear form obtained by evaluating doubles multiplication against the covector $G_4y$. In occupied-word coordinates use the pure first row, symmetric mixed row, pure second row, and alternating mixed row. The four subspaces have dimensions $10,10,10,6$. The only nonzero blocks are the symmetric $10\times10$ cross block $B_y$ between the two pure rows, the middle diagonal $-B_y/2$, and the alternating diagonal $M_y$ of size six. The code verifies this identity on all 20 coefficient forms. The map $G_4y\mapsto M_y$ has rank 20 and its image is the hyperplane $\operatorname{tr}(JM_y)=0$. Consequently $\operatorname{rank}L_y=3\operatorname{rank}B_y+\operatorname{rank}M_y$. [Exact block computation](../scripts/lowering_spectrum.py)
+Fix a virtual volume form. In lexicographic bivector order let $J$ be the Klein pairing with complementary entries $J_{16}=1,J_{25}=-1,J_{34}=1$ and their transposes. The Gram matrix $G_2L_y$ represents the symmetric bilinear form obtained by evaluating doubles multiplication against the covector $G_4y$. In occupied-word coordinates use the pure first row, symmetric mixed row, pure second row, and alternating mixed row. The four subspaces have dimensions $10,10,10,6$. The only nonzero blocks are the symmetric $10\times10$ cross block $B_y$ between the two pure rows, the middle diagonal $-B_y/2$, and the alternating diagonal $M_y$ of size six. The code verifies this identity on all 20 coefficient forms. The map $G_4y\mapsto M_y$ has rank 20 and its image is the hyperplane $\mathrm{tr}(JM_y)=0$. Consequently $\mathrm{rank}L_y=3\mathrm{rank}B_y+\mathrm{rank}M_y$. [Exact block computation](../scripts/lowering_spectrum.py)
 
 Set $K=JM_y$ and write $\det(zI-K)=z^6+az^4+bz^3+cz^2+dz+e$. Define
 
@@ -95,7 +95,7 @@ Let $v\ne0$ and take a rank-three state in $\mathrm{Sym}^2(v\wedge W)$. Every co
 
 On an explicit 18-dimensional complement take scalars $s_1,s_2,s_3,E,N,R$ and three-vectors $b,d,u,v'$. Put $\beta=-2s_1R+Ns_2-2Es_3$ and
 
-$$D=(bd^t+db^t)/2-(u+v')(u+v')^t/4-3(u-v')(u-v')^t/4,\qquad \tau=\operatorname{tr}D.$$
+$$D=(bd^t+db^t)/2-(u+v')(u+v')^t/4-3(u-v')(u-v')^t/4,\qquad \tau=\mathrm{tr}D.$$
 
 Coefficient comparison over $\mathbb Q$ gives $\alpha=4(\tau+\beta)$. The twenty original equations and the following ten quadrics have the same row span of rank ten.
 

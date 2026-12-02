@@ -22,7 +22,7 @@ An occupied change of basis makes the first pure matrix any evaluation of the bi
 
 ## 2. The two components with an invertible pure matrix
 
-Fix invertible $A$. Write $W^*=P\otimes T$ with $\dim P=\dim T=2$ so that the quadric $A_{xx}=0$ is the Segre surface. Its two rulings consist of the planes $p\otimes T$ and $P\otimes t$. The map $C\mapsto[A,C]$ is injective whenever $\operatorname{rank} A\ge3$. In a basis with $A=\operatorname{diag}(I_r,0)$, the diagonal two-plane tests give $C_{ii}+C_{jj}=0$ for $i,j\le r$ distinct and $C_{jj}=0$ for $j>r$. Polarizing the test with a unit index distinct from $j,k$ gives $C_{jk}=0$ in the kernel.
+Fix invertible $A$. Write $W^*=P\otimes T$ with $\dim P=\dim T=2$ so that the quadric $A_{xx}=0$ is the Segre surface. Its two rulings consist of the planes $p\otimes T$ and $P\otimes t$. The map $C\mapsto[A,C]$ is injective whenever $\mathrm{rank} A\ge3$. In a basis with $A=\mathrm{diag}(I_r,0)$, the diagonal two-plane tests give $C_{ii}+C_{jj}=0$ for $i,j\le r$ distinct and $C_{jj}=0$ for $j>r$. Polarizing the test with a unit index distinct from $j,k$ gives $C_{jk}=0$ in the kernel.
 
 The quadrics on bivectors restrict surjectively onto two independent binary-quartic spaces on the rulings. Indeed the ruling Plücker images are Veronese conics in the two complementary planes from $\bigwedge^2(P\otimes T)=(\mathrm{Sym}^2 P\otimes\det T)\oplus(\det P\otimes\mathrm{Sym}^2 T)$. Quadrics on each plane restrict onto binary quartics. The Plücker relation vanishes on both. The common kernel has dimension $20-5-5=10$ and contains the ten-dimensional image of $[A,-]$. Thus an $M$ admits a unique $C$ precisely when its two ruling determinants vanish.
 
@@ -57,7 +57,7 @@ For verification, equate in (1) all monomials containing $p_4$ or $q_4$. They gi
 
 For fixed $A,S,C$, (1) gives the square of the alternating entry on every virtual two-plane. Two possible skew forms therefore agree up to a *global* sign: the product of their sum and difference vanishes on the irreducible Grassmannian, and decomposable bivectors span $\bigwedge^2 W^*$. The projection forgetting the skew part has finite fibers.
 
-Suppose the generic rank of the entire occupied family $A(s,t)$ is two. Saturate its image in $W\otimes\mathcal O_{\mathbb P^1}$ to a subbundle $E=\mathcal O(-a)\oplus\mathcal O(-b)$ with $a\ge b\ge0$. Symmetry and local splitting imply that the family is a section of $\mathrm{Sym}^2E(2)$: in an adapted frame its rows and columns outside $E$ vanish. Its nonzero determinant in $(\det E)^2(4)$ gives $a+b\le2$. The dimension of possible subbundles is at most $h^0(E^*\otimes W)-h^0(\operatorname{End} E)$ by counting injections modulo automorphisms. Adding the dimension of the sections gives the following bounds.
+Suppose the generic rank of the entire occupied family $A(s,t)$ is two. Saturate its image in $W\otimes\mathcal O_{\mathbb P^1}$ to a subbundle $E=\mathcal O(-a)\oplus\mathcal O(-b)$ with $a\ge b\ge0$. Symmetry and local splitting imply that the family is a section of $\mathrm{Sym}^2E(2)$: in an adapted frame its rows and columns outside $E$ vanish. Its nonzero determinant in $(\det E)^2(4)$ gives $a+b\le2$. The dimension of possible subbundles is at most $h^0(E^*\otimes W)-h^0(\mathrm{End} E)$ by counting injections modulo automorphisms. Adding the dimension of the sections gives the following bounds.
 
 | $(a,b)$ | Subbundles | Sections | Total |
 |---|---:|---:|---:|
@@ -68,9 +68,9 @@ Suppose the generic rank of the entire occupied family $A(s,t)$ is two. Saturate
 
 In rank one the image is $\mathcal O(-a)$ with $a\le1$, giving at most $4(a+1)-1+(3-2a)\le8$. Rank zero gives the origin. Finite fibers preserve these dimension bounds. Since every component has dimension at least 16, the five components already listed exhaust the underlying zero fiber. This describes its minimal primes set-theoretically; possible embedded scheme structure along component intersections is a separate question.
 
-An independent dimension certificate uses the original Fock quadrics. Fix $A=\operatorname{diag}(I_r,0)$ and write the system as $L_A C+Q_B(B)=0$. Congruence exhausts rank $r$. Quotient by the image of the rational matrix $L_A$ and restrict $B$ to a rational linear $n$-plane. The degree-$d$ Macaulay matrix consists of all monomial multiples of the resulting quadrics in degree $d$.
+An independent dimension certificate uses the original Fock quadrics. Fix $A=\mathrm{diag}(I_r,0)$ and write the system as $L_A C+Q_B(B)=0$. Congruence exhausts rank $r$. Quotient by the image of the rational matrix $L_A$ and restrict $B$ to a rational linear $n$-plane. The degree-$d$ Macaulay matrix consists of all monomial multiples of the resulting quadrics in degree $d$.
 
-| $r$ | $\operatorname{rank}L_A$ | $n$ | $d$ | Column rank modulo 101 | Upper bound for the stratum |
+| $r$ | $\mathrm{rank}L_A$ | $n$ | $d$ | Column rank modulo 101 | Upper bound for the stratum |
 |---|---:|---:|---:|---:|---:|
 | 0 | 0 | 9 | 4 | 495 / 495 | 17 |
 | 1 | 6 | 8 | 4 | 330 / 330 | 16 |
@@ -78,7 +78,7 @@ An independent dimension certificate uses the original Fock quadrics. Fix $A=\op
 | 3 | 10 | 7 | 4 | 210 / 210 | 18 |
 | 4 | 10 | 8 | 5 | 792 / 792 | 18 |
 
-Each full-rank minor modulo 101 is nonzero over $\mathbb Q$. All degree-$d$ monomials therefore lie in the sliced ideal in characteristic zero, so the slice meets the cone only at the origin. The mixed locus has dimension at most $16-n$ by the projective dimension theorem. The last column adds $10-\operatorname{rank}L_A$ free entries of $C$ and the rank-$r$ orbit dimension $r(9-r)/2$. [Rebuild the matrices](../scripts/six_fiber.py)
+Each full-rank minor modulo 101 is nonzero over $\mathbb Q$. All degree-$d$ monomials therefore lie in the sliced ideal in characteristic zero, so the slice meets the cone only at the origin. The mixed locus has dimension at most $16-n$ by the projective dimension theorem. The last column adds $10-\mathrm{rank}L_A$ free entries of $C$ and the rank-$r$ orbit dimension $r(9-r)/2$. [Rebuild the matrices](../scripts/six_fiber.py)
 
 ## 5. Multiplicities and degrees at infinity
 
