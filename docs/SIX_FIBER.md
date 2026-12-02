@@ -1,6 +1,6 @@
 # The six-orbital doubles zero fiber
 
-Over $\mathbb C$, the affine zero fiber $Z=Q^{-1}(0)\subset\mathbb A^{36}$ has **five irreducible components**. Their dimensions are **18, 18, 18, 16, 16**. The component supported on a virtual hyperplane has generic scheme multiplicity two. The other four components are generically reduced. The projective degree of the six-orbital truncation variety is at most **885,951**, the generic dense symmetric RCCD degree is at most **16,067,374**, and the generic physical two-body degree is at most **15,181,424**. The exact physical integer remains open. [中文证明](SIX_FIBER_ZH.md)
+Over $\mathbb C$, the affine zero fiber $Z=Q^{-1}(0)\subset\mathbb A^{36}$ has **five irreducible components**. Their dimensions are **18, 18, 18, 16, 16**. The component supported on a virtual hyperplane has generic scheme multiplicity two. The other four components are generically reduced. The projective degree of the six-orbital truncation variety is **722,024**, the generic dense symmetric RCCD degree is **13,280,615**, and the generic physical two-body degree is at most **12,558,592**. [Final multidegree](G20.md) The exact physical integer remains open. [中文证明](SIX_FIBER_ZH.md)
 
 ## 1. A two-plane equation
 
@@ -115,12 +115,12 @@ $$(\alpha u+\ell x,\ \ell^\sharp\psi_0+A_{22}\psi_2+C_{24}y).$$
 
 Here $\ell^\sharp$ is the Gram adjoint. On $u=1$ the section is exactly the matching of the energy and doubles rows. The parameters span the fiber everywhere. If $y\ne0$, $C_{24}$ supplies arbitrary doubles after prescribing the first coordinate. If $\psi_2\ne0$, a self-adjoint $A_{22}$ does the same. In the remaining case $\psi$ is pure reference, and $\alpha,\ell$ suffice. Incidence dimension therefore excludes boundary solutions generically and generic smoothness makes the affine zeros simple. The top Chern number counts them. The untwisted quotient has total Chern class $(1+H-L)/(1-H)$. Twisting and expanding its top class gives $2H^D+\sum_{i=1}^{D-1}H^i L^{D-i}$, as claimed. A physical specialization can have at most this many isolated roots counted with multiplicity, by persistence under perturbation of a square system.
 
-Summing the mixed degrees for dense matrices, and applying the block formula, gives
+Inserting $a=481920$ and $b=722024$ into the dense and block formulas gives
 
-$$N_{\rm dense}=2^{19}-1+a+17b\le16{,}067{,}374,\qquad
-N_{\rm block}=2^{19}+a+16b\le15{,}181{,}424.$$
+$$N_{\rm dense}=2^{19}-1+a+17b=13{,}280{,}615,\qquad
+N_{\rm block}=2^{19}+a+16b=12{,}558{,}592.$$
 
-The five-orbital certified witness still gives the physical lower bound $998$. The dense and block integers now depend on the single remaining multidegree $b=g_{20}$. The physical count also depends on the contributions of forced boundary zeros.
+The five-orbital certified witness still gives the physical lower bound $998$. The sectional genus gives $b=g_{20}=722024$. [Evaluation](G20.md) The physical count also depends on the contributions of forced boundary zeros.
 
 ### A physical threefold at infinite energy
 

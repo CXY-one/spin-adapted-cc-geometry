@@ -25,6 +25,12 @@ hyperplane component: quadratic obstruction raises rank from 17 to 18
 physical energy infinity: paired-state identity on all 36 lowering amplitudes; squarefree degree-six discriminant, smooth (2,2) threefold of Veronese degree 32
 ordered incidence: 365120 - 217056 - 91136 = 56928; degree II = 28464
 degrees H=6752, I=400, II=28464; g19=481920; upper bounds g20=885951, dense=16067374, block/physical=15181424
+> python scripts/g20.py
+invertible pure chart: rank 18 on unequal eigenvalues, the Jordan orbit and rank-one factors
+hyperplane chart: no divisorial linear rank drop; squarefree residual sextic on a test line
+ordered canonical degree=553920, branch points=24624, hyperplane crossings=29376
+base curve: degree 42368, dualizing degree 478440, arithmetic genus 239221
+g20=722024, dense RCCD=13280615, block RCCD=12558592
 > python scripts/conic.py
 conic -772*w0**2 + 796*w0*w1 + 1004*w0*w2 - 84*w1**2 - 244*w1*w2 - 150*w2**2
 mod 101 base conic smooth; all 5-minors gcd=1, infinity rank 5; pencil controllable

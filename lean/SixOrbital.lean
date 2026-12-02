@@ -34,4 +34,12 @@ theorem exceptionalSection (a b c d h : K) (p q : Fin 4 → K) :
   unfold witt exceptionalMixed exceptionalLast
   ring
 
+/-- The sectional adjunction and graph-count arithmetic, after inserting the geometric inputs. -/
+theorem sixDegreeArithmetic :
+    let d : ℤ := 2*6752+400+28464
+    let k : ℤ := 1760+(553920-24624)/2+94528+4*29376
+    let b : ℤ := 2^20-19*d+k
+    b = 722024 ∧ 1006207+17*b = 13280615 ∧ 1006208+16*b = 12558592 := by
+  decide
+
 end SpinAdaptedCC

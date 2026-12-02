@@ -18,3 +18,4 @@ import SpinAdaptedCC
 #print axioms SpinAdaptedCC.lowDegree
 #print axioms SpinAdaptedCC.mixedPlaneDet
 #print axioms SpinAdaptedCC.exceptionalSection
+#print axioms SpinAdaptedCC.sixDegreeArithmetic

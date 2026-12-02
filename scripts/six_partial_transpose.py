@@ -15,9 +15,10 @@ def segre_series(weights, degree):
     return coefficients
 
 
-def localized_degree(occupied, virtual):
-    """Return the divisor integral on the base and both smooth-center corrections."""
+def resolved_integrals(occupied, virtual):
+    """Degree, sectional canonical degree and boundary divisors on the ordered model."""
     totals = [Fraction(0) for _ in range(3)]
+    section = [Fraction(0) for _ in range(5)]
     for a, b in product(range(2), repeat=2):
         tangent_a = occupied[1-a] - occupied[a]
         tangent_b = occupied[1-b] - occupied[b]
@@ -34,6 +35,8 @@ def localized_degree(occupied, virtual):
             coefficients = [(-1)**i * (2*kernel_segre[12-i] +
                             (output_weight*kernel_segre[11-i] if i < 12 else 0))
                             for i in range(13)]
+            sliced = [(-1)**i * (2*kernel_segre[11-i] +
+                      (output_weight*kernel_segre[10-i] if i < 11 else 0)) for i in range(12)]
 
             def taylor(y, k):
                 return sum(comb(n, k)*coefficients[n]*y**(n-k) for n in range(k, 13))
@@ -48,7 +51,31 @@ def localized_degree(occupied, virtual):
                 y = occupied[a]+occupied[b]+virtual[i]+virtual[j]
                 left = [v-virtual[i] for k, v in enumerate(virtual) if k != i]
                 right = [v-virtual[j] for k, v in enumerate(virtual) if k != j]
-                totals[0] += Fraction(taylor(y, 0), prod([tangent_a, tangent_b, *plane_tangent, *left, *right]))
+                base_tangent = [tangent_a, tangent_b, *plane_tangent, *left, *right]
+                canonical = -sum(base_tangent)-sum(kernel_weights)+output_weight
+                diagonal = tangent_a if a == b else 0
+                support = sum(virtual[k] for k in outside)-virtual[i]-virtual[j]
+
+                def section_term(y, k, e1=0, e2=0, stage=0):
+                    jet = sum(comb(n,k)*sliced[n]*y**(n-k) for n in range(k,12))
+                    previous = (sum(comb(n,k-1)*sliced[n]*y**(n-k+1) for n in range(k-1,12))
+                                if k else 0)
+                    discrepancy = {0:0, 1:4, 2:3}[stage]
+                    return (11*taylor(y,k)+(canonical-y+4*e1+3*e2)*jet+(discrepancy-1)*previous,
+                            diagonal*jet, support*jet, e1*jet+(previous if stage==1 else 0),
+                            e2*jet+(previous if stage==2 else 0))
+
+                def correction(y, normal, tangent, first_pivot, stage):
+                    codim = len(normal)
+                    segre = segre_series(normal, 12-codim)
+                    for k in range(codim, 13):
+                        factor = Fraction((-1)**(k-1)*segre[k-codim], prod(tangent))
+                        for index, val in enumerate(section_term(y,k,first_pivot,stage=stage)):
+                            section[index] += factor*val
+
+                totals[0] += Fraction(taylor(y, 0), prod(base_tangent))
+                for index,val in enumerate(section_term(y,0)):
+                    section[index] += Fraction(val, prod(base_tangent))
                 if a != b or i not in plane or j not in plane:
                     continue
                 along_i = sum(virtual[k] for k in plane if k != i) - virtual[i]
@@ -56,8 +83,9 @@ def localized_degree(occupied, virtual):
                 normal_i = [virtual[k]-virtual[i] for k in outside]
                 normal_j = [virtual[k]-virtual[j] for k in outside]
                 normal_center = [tangent_a, *normal_i, *normal_j]
-                totals[1] += Fraction(exceptional(y, normal_center),
-                                      prod([tangent_a, *plane_tangent, along_i, along_j]))
+                tangent_center = [tangent_a, *plane_tangent, along_i, along_j]
+                totals[1] += Fraction(exceptional(y,normal_center), prod(tangent_center))
+                correction(y,normal_center,tangent_center,0,1)
                 if i != j:
                     continue
                 kernel = [tangent_a, *normal_i]
@@ -66,7 +94,12 @@ def localized_degree(occupied, virtual):
                     tangent = [tangent_a, *plane_tangent, along_i,
                                *[v-pivot for k, v in enumerate(kernel) if k != index]]
                     totals[2] += Fraction(exceptional(y+pivot, normal), prod(tangent))
-    return tuple(totals)
+                    correction(y+pivot,normal,tangent,pivot,2)
+    return tuple(totals), tuple(section)
+
+
+def localized_degree(occupied, virtual):
+    return resolved_integrals(occupied, virtual)[0]
 
 
 def check_ordering():
