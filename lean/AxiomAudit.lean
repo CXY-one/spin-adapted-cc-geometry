@@ -19,3 +19,6 @@ import SpinAdaptedCC
 #print axioms SpinAdaptedCC.mixedPlaneDet
 #print axioms SpinAdaptedCC.exceptionalSection
 #print axioms SpinAdaptedCC.sixDegreeArithmetic
+#print axioms SpinAdaptedCC.tripleSumObstruction
+#print axioms SpinAdaptedCC.scalarOfTwoSquares
+#print axioms SpinAdaptedCC.physicalBoundaryArithmetic

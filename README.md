@@ -35,12 +35,12 @@ All counts below are complex solution counts on the fixed-reference affine chart
 | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :--- |
 | **$4$** ($n=8$) | $10 / 1$ | $9$ (irreducible) | **$2$** | **$21$** | **$20$** | **$20$** | **Yes** (smooth quadric, normal, CM) |
 | **$5$** ($n=10$) | $21 / 6$ | $15$ (irreducible) | **$64$** | **$1087$** | **$1024$** | **$998$** | **Yes** (prime CI, normal, CM) |
-| **$6$** ($n=12$) | $36 / 20$ | **18** (five components) | **$722{,}024$** | **$13{,}280{,}615$** | **$12{,}558{,}592$** | $998$ to $12{,}558{,}592$ | **No** |
+| **$6$** ($n=12$) | $36 / 20$ | **18** (five components) | **$722{,}024$** | **$13{,}280{,}615$** | **$12{,}558{,}592$** | $17{,}469$ to $12{,}557{,}300$ | **No** |
 | **$\ge 7$** ($n \ge 14$) | $D(m) / s(m)$ | $\ge \binom{m-1}{2}$ | Open | Open | Open | Open | **No** (fixed-occupied linear subspace $L_1$) |
 
 **The six-orbital zero fiber has five irreducible components**, of dimensions $18,18,18,16,16$. Its top components have reduced projective degrees $6752,400,28464$. The hyperplane component has generic multiplicity two, giving the exact mixed degree $g_{19}=2^{19}-2\cdot6752-400-28464=481920$. The dense symmetric and $H_{04}=0$ block counts are $1006207+17b$ and $1006208+16b$, respectively, where $b=g_{20}=\deg V=722024$. The curve at infinity has degree 42,368 and arithmetic genus 239,221, which determine the integer by the blowup formula. [Final multidegree](docs/G20.md) · [Six-orbital proof](docs/SIX_FIBER.md) · [Degree 28,464](docs/SIX_DEGREE_II.md)
 
-**Open quantities** include the excess contribution of physical zeros at infinite energy, and normality and Cohen–Macaulayness in the non-CI range. The physical boundary contains a smooth threefold of paired-state degree 32. The original monodromy runs found $11{,}920{,}113$ and $11{,}920{,}154$ roots without a completeness certificate. The rigorous lower bound 998 comes from continuation of the certified five-orbital roots. [Original paper, §§5.3–5.4](https://arxiv.org/html/2601.16646v3)
+The six-orbital lower bound comes from **17,469 interval-certified distinct nonsingular roots** of one physical Hamiltonian. The upper bound deducts at least **1,292** boundary roots from the general block count, with at least 1,260 on the three-virtual surface and 32 on the paired locus. A degree-six and a degree-ten equation describe the union of singular pairing loci that contains the generic infinite-energy boundary. The total boundary multiplicity and normality and Cohen–Macaulayness in the non-CI range remain open. The two published monodromy counts are $11{,}920{,}113$ and $11{,}920{,}154$. The number missed by each run is unknown. [Physical boundary proof](docs/PHYSICAL_BOUNDARY.md) · [Interval log](verification/six_physical_lower.log) · [Original paper, §§5.3–5.4](https://arxiv.org/html/2601.16646v3)
 
 ---
 
@@ -107,13 +107,13 @@ For dense symmetric matrices, matching the projected $(H_{\mathrm{el}}\psi)_{0,1
 
 > **Transparency note:** Just like our companion [four-electron CCD repository](https://github.com/CXY-one/four-electron-ccd-conjectures), this work is a **hybrid of written complex algebraic geometry, Lean 4.19.0 machine-checked finite certificates, and exact Python / Julia computations**—it is **not** an end-to-end Lean formalization of Krull's height theorem, Serre normality, Fulton's excess intersection formula, or equivariant Bott localization. All results have **not** undergone independent peer review.
 
-All **19 public Lean 4 theorems** compile cleanly under `Lean 4.19.0` + `mathlib v4.19.0` with `lake --wfail build` (zero warnings, zero `sorry`), using exclusively Lean's three standard axioms (`propext`, `Classical.choice`, `Quot.sound`).
+All **22 public Lean 4 theorems** compile cleanly under `Lean 4.19.0` + `mathlib v4.19.0` with `lake --wfail build` (zero warnings, zero `sorry`), using exclusively Lean's three standard axioms (`propext`, `Classical.choice`, `Quot.sound`).
 
 | Layer | Verified Scope | Key Files |
 | :--- | :--- | :--- |
-| **Lean 4.19.0** *(19 audited theorems)* | Pure-occupied triple vanishing and $L_1$ square-zero in the PSS cubic quotient ring; natural-number binomial boundary obstruction for all $m \ge 7$; exact rational ranks ($m=4$ rank $10$, $m=5$ three orbit ranks $10,14,21$ and zero-fiber Jacobian rank $6$, $m=6$ Jacobian rank $10$); energy-pencil cofactor identity, degree-$21$ leading coefficient, and integer excess identity $998$ | [lean/Excitation.lean](lean/Excitation.lean), [lean/SpinAdaptedCC.lean](lean/SpinAdaptedCC.lean), [lean/SpinRanks.lean](lean/SpinRanks.lean), [lean/Cofactor.lean](lean/Cofactor.lean), [lean/AxiomAudit.lean](lean/AxiomAudit.lean) |
+| **Lean 4.19.0** *(22 audited theorems)* | Pure-occupied triple vanishing and $L_1$ square-zero in the PSS cubic quotient ring; natural-number binomial boundary obstruction for all $m \ge 7$; exact rational ranks ($m=4$ rank $10$, $m=5$ three orbit ranks $10,14,21$ and zero-fiber Jacobian rank $6$, $m=6$ Jacobian rank $10$); energy-pencil cofactor identity, degree-$21$ leading coefficient, and integer excess identity $998$, the depressed-cubic identity, the scalar-matrix rank obstruction, and the six-orbital bound arithmetic | [lean/Excitation.lean](lean/Excitation.lean), [lean/SpinAdaptedCC.lean](lean/SpinAdaptedCC.lean), [lean/SpinRanks.lean](lean/SpinRanks.lean), [lean/Cofactor.lean](lean/Cofactor.lean), [lean/AxiomAudit.lean](lean/AxiomAudit.lean) |
 | **Python exact algebra** *(SymPy / python-flint)* | CAR Fock-space action, Gram projections, entrywise equivalence of Fock and PSS permanent tables, $m=4$ rational univariate eliminations (`21 / 20 / 20`) and coprimality, polarized lowering identity on all 21 coefficients, $m=6$ hyperplane zero point (Jacobian rank $17$), $\mathbb{F}_{101}$ smooth conic + full-curve rank-$5$ minor gcd + PBH controllability, and exact RCCS localization / Segre sums | [scripts/fock.py](scripts/fock.py), [scripts/m4_elimination.py](scripts/m4_elimination.py), [scripts/check_geometry.py](scripts/check_geometry.py), [scripts/conic.py](scripts/conic.py), [scripts/hyperplane.py](scripts/hyperplane.py), [scripts/ccs_chern.py](scripts/ccs_chern.py), [scripts/ranks.py](scripts/ranks.py) |
-| **Julia interval arithmetic** *(`HomotopyContinuation.jl`)* | Krawczyk-certified distinct nonsingular root lower bounds on exact dyadic-rational witnesses: $m=4$ (`20`, `20`), $m=5$ (`1024`, `998`), and RCCS `(2,4)`, `(2,5)`, `(2,6)`, `(3,6)` | [experiments/lifted.jl](experiments/lifted.jl), [experiments/ccs_physical.jl](experiments/ccs_physical.jl), [experiments/ccs_dense.jl](experiments/ccs_dense.jl) |
+| **Julia interval arithmetic** *(`HomotopyContinuation.jl`)* | Krawczyk-certified distinct nonsingular root lower bounds on exact dyadic-rational witnesses: $m=4$ (`20`, `20`), $m=5$ (`1024`, `998`), $m=6$ (17,469 physical roots), and RCCS `(2,4)`, `(2,5)`, `(2,6)`, `(3,6)` | [experiments/lifted.jl](experiments/lifted.jl), [six-orbital interval run](experiments/m6_physical_lower.jl), [experiments/ccs_physical.jl](experiments/ccs_physical.jl), [experiments/ccs_dense.jl](experiments/ccs_dense.jl) |
 | **Written algebraic geometry** | Identification of physical tensors and $\mathrm{GL}_3$ orbits, Krull height / regular sequences / Serre $R_1 + S_2$ normality, $m=6$ varying-hyperplane family & minimal-generator non-CI proof, Birkhoff–Grothendieck global generation & Fulton excess intersection (`48 - 22 = 26`), general resultant formula, and recursive Grassmannian corank blowups + Bott localization | [docs/CCD.md](docs/CCD.md), [docs/CCS.md](docs/CCS.md), [docs/PROOF_BOUNDARY.md](docs/PROOF_BOUNDARY.md), [docs/RESULTANT.md](docs/RESULTANT.md) |
 
 The six-orbital classification, the two blowups and the physical boundary geometry use written proofs. Lean verifies the two-plane determinant change, the rank-three sectional identity and the final degree arithmetic. Regular embedding, ramification and adjunction use written proofs. [Sectional certificates](scripts/g20.py) Python and FLINT rebuild the five Macaulay slice ranks, component Jacobians, transverse quadratic obstruction, physical pencil discriminant and exact localization sums. [Lean identities](lean/SixOrbital.lean) · [Six-orbital certificates](scripts/six_fiber.py) · [Type II degree](scripts/six_partial_transpose.py)
@@ -132,6 +132,7 @@ The six-orbital classification, the two blowups and the physical boundary geomet
 ├── docs/
 │   ├── CCD.md / CCD_ZH.md            # Four-electron RCCD complete intersection & degree proofs
 │   ├── G20.md / G20_ZH.md            # Six-orbital degree from the sectional genus
+│   ├── PHYSICAL_BOUNDARY*          # Six-orbital physical boundary and degree bound
 │   ├── SIX_FIBER* / SIX_DEGREE_II*   # Six-orbital components, degrees and physical boundary
 │   ├── CCS.md / CCS_ZH.md            # General (k,m) RCCS proofs & localization formulas
 │   ├── PROOF_BOUNDARY.md / _ZH.md    # Large-m (m ≥ 7) boundary obstruction & minimal-generator proof
@@ -143,7 +144,7 @@ The six-orbital classification, the two blowups and the physical boundary geomet
 │   ├── SpinRanks.lean                # Machine-checked rational matrix ranks (split-rank certificates)
 │   ├── SixOrbital.lean               # Two-plane determinant and rank-three sectional identity
 │   ├── Cofactor.lean                 # Adjugate energy-pencil kernel & degree-21 coefficient drop
-│   └── AxiomAudit.lean               # #print axioms audit covering all 19 public theorems
+│   └── AxiomAudit.lean               # #print axioms audit covering all 22 public theorems
 ├── scripts/                          # Exact Python (SymPy / FLINT) algebra & certificate scripts
 ├── experiments/                      # Julia HomotopyContinuation interval-certification scripts
 └── verification/                     # Current Python and Lean checks and the archived full run
@@ -165,7 +166,8 @@ Run individual stages as needed:
 ```powershell
 python reproduce.py --only python   # Exact SymPy / FLINT algebraic & conic certificates
 python reproduce.py --only julia    # Krawczyk interval root certifications (including m=5 -> 998)
-python reproduce.py --only lean     # lake --wfail build + 19-theorem axiom audit
+python reproduce.py --only six-physical-lower  # Six-orbital 32,768-path interval lower bound
+python reproduce.py --only lean     # lake --wfail build + 22-theorem axiom audit
 ```
 
 Note: `experiments/lifted.jl` uses lifted quadruple coordinates with a 2-homogeneous start system, requiring only `1,408` paths for the full dense $m = 5$ RCCD solve.

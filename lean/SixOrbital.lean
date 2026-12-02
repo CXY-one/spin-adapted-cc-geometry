@@ -42,4 +42,29 @@ theorem sixDegreeArithmetic :
     b = 722024 ∧ 1006207+17*b = 13280615 ∧ 1006208+16*b = 12558592 := by
   decide
 
+/-- The obstruction in the coefficients of two monic cubics with zero quadratic terms. -/
+theorem tripleSumObstruction (p q r s : K) :
+    let a := p+r
+    let b := q+s
+    let c := p*r
+    let d := p*s+q*r
+    let e := q*s
+    d^2-a*b*d+a^2*e+c*b^2-4*c*e = 0 := by
+  dsimp
+  ring
+
+/-- A scalar three-by-three matrix that is a sum of two weighted squares has zero scalar. -/
+theorem scalarOfTwoSquares {F : Type*} [Field F] (a b c : F) (u v : Fin 3 → F)
+    (h : (fun i j => a*u i*u j + b*v i*v j : Matrix (Fin 3) (Fin 3) F) =
+      Matrix.diagonal (fun _ => c)) : c = 0 := by
+  have hz : Matrix.det (fun i j : Fin 3 => a*u i*u j + b*v i*v j) = 0 := by
+    rw [Matrix.det_fin_three]
+    ring
+  rw [h, Matrix.det_diagonal, Fin.prod_univ_three] at hz
+  simpa using hz
+
+/-- Arithmetic of the four support cuts and the disjoint paired cut. -/
+theorem physicalBoundaryArithmetic :
+    (12558592 : ℤ) - (640+2*272+76+32) = 12557300 := by decide
+
 end SpinAdaptedCC

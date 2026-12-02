@@ -63,7 +63,7 @@ def lean_check():
 
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--only',choices=['python','julia','lean'])
+    parser.add_argument('--only',choices=['python','julia','lean','six-physical-lower'])
     parser.add_argument('--threads',type=int,default=min(8,os.cpu_count() or 1))
     parser.add_argument('--dimensions-only',action='store_true')
     parser.add_argument('--lean-only',action='store_true')
@@ -74,15 +74,19 @@ def main():
     if args.lean_only:
         lean_check();return
     if args.only in (None,'python'):
-        for script in ['dimension_audit.py','m4_elimination.py','check_geometry.py','six_fiber.py','g20.py','conic.py','ccs_chern.py','ccs_dense.py','ranks.py']:
+        for script in ['dimension_audit.py','m4_elimination.py','check_geometry.py','six_fiber.py','g20.py',
+                       'physical_boundary.py','conic.py','ccs_chern.py','ccs_dense.py','ranks.py']:
             run([sys.executable,'scripts/'+script]+(['--check'] if script=='ranks.py' else []))
-    if args.only in (None,'julia'):
+    if args.only in (None,'julia','six-physical-lower'):
         julia=shutil.which('julia') or 'julia'
         cli=[julia,'--startup-file=no','--project=.',f'--threads={args.threads}']
         run([*cli,'-e','using Pkg; Pkg.instantiate()'])
+        if args.only == 'six-physical-lower':
+            run([*cli,'experiments/m6_physical_lower.jl']);return
         run([*cli,'experiments/lifted.jl','4'])
         if args.m4_only:return
         run([*cli,'experiments/lifted.jl','5'])
+        run([*cli,'experiments/m6_physical_lower.jl'])
         run([*cli,'experiments/ccs_physical.jl','2,4','2,5','2,6','3,6'])
         for case in ['2,4','2,5','2,6']:
             run([*cli,'experiments/ccs_dense.jl',case])

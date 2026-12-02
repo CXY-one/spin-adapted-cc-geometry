@@ -41,4 +41,6 @@ function main(m)
         @assert ndistinct_certified(c)==(m==4 ? 20 : label=="physical" ? 998 : 1024)
     end
 end
-main(parse(Int,ARGS[1]))
+if abspath(PROGRAM_FILE) == @__FILE__
+    main(parse(Int,ARGS[1]))
+end

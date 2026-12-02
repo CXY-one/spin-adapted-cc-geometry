@@ -1,0 +1,11 @@
+Julia 1.11.9, HomotopyContinuation 2.24.1, 8 threads, physical Fock seed 43
+
+> julia --startup-file=no --project=. --threads=8 experiments/m6_physical_lower.jl 16384 6102
+Tracking 16384 paths to the seed-43 six-orbital physical Hamiltonian
+Nonsingular endpoints 7455; checking 14910 candidates
+Distinct interval-certified affine roots = 14901
+
+> julia --startup-file=no --project=. --threads=8 experiments/m6_physical_lower.jl 32768 7102
+Tracking 32768 paths with start seed 7102 to the seed-43 six-orbital physical Hamiltonian
+Nonsingular endpoints 8741; checking 17482 candidates
+Distinct interval-certified affine roots = 17469

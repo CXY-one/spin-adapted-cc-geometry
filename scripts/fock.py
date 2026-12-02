@@ -66,13 +66,16 @@ class ExcitationModel:
             for a,(i,j) in enumerate(pairs):
                 form[i,j] = form[j,i] = coords[k,a]/2
 
-    def physical(self,seed=43):
+    def physical(self,seed=43, *, lowering=None):
         m = self.m
         rng = random.Random(seed)
         pair = lambda a,b: tuple(sorted((a,b)))
         pairs = list(cwr(range(m),2))
         h = {p:rng.randint(-11,11) for p in pairs}
         eri = {p:rng.randint(-11,11) for p in cwr(pairs,2)}
+        if lowering is not None:
+            for (i, j), amplitude in zip(self.doubles, lowering, strict=True):
+                eri[pair(self.singles[i], self.singles[j])] = (2 if i == j else 1)*amplitude
         modes = []
         for p,q in product(range(m),repeat=2):
             for spin in range(2):
@@ -94,6 +97,8 @@ class ExcitationModel:
         upper = 1+len(self.doubles)
         assert projected[0,upper:] == S.zeros(1,len(self.quads))
         assert self.gram*projected == projected.T*self.gram
+        if lowering is not None:
+            assert projected[1:upper,0] == S.Matrix(lowering)
         return projected[:upper,:]
 
 

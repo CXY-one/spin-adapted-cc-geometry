@@ -31,6 +31,17 @@ hyperplane chart: no divisorial linear rank drop; squarefree residual sextic on 
 ordered canonical degree=553920, branch points=24624, hyperplane crossings=29376
 base curve: degree 42368, dualizing degree 478440, arithmetic genus 239221
 g20=722024, dense RCCD=13280615, block RCCD=12558592
+> python scripts/physical_boundary.py
+lowering spectrum: all 20 Fock forms split into blocks 10+10+10+6; symbolic triple-sum determinant and degree-6 / degree-10 singularity test verified
+invertible lowering pairing: rank 36 and normalization value 85 != 1 mod 101
+common virtual line: rank 18, all 20 original quadrics span the 10 normal-form equations; every common-line rank-three boundary point has alpha=0
+paired boundary (seed 43, mod 101): Jacobian 15, quadratic span 2, independent cubic obstruction, generic transverse length 4
+paired boundary (seed 59, mod 103): Jacobian 15, quadratic span 2, independent cubic obstruction, generic transverse length 4
+physical three-virtual boundary (state cut): 640 distinct mod-101 points, rank 9 on the cut and rank 20 with the structured perturbation
+physical three-virtual boundary (mixed cut): 272 distinct mod-101 points, rank 9 on the cut and rank 20 with the structured perturbation
+physical three-virtual boundary (support cut): 76 distinct mod-101 points, rank 9 on the cut and rank 20 with the structured perturbation
+paired ordinary graph after independent reference-row perturbation: alpha=25, ranks 16, 17, 18, 19, 20; degree-32 paired cut
+physical degree upper bound: 12558592 - 1292 = 12557300
 > python scripts/conic.py
 conic -772*w0**2 + 796*w0*w1 + 1004*w0*w2 - 84*w1**2 - 244*w1*w2 - 150*w2**2
 mod 101 base conic smooth; all 5-minors gcd=1, infinity rank 5; pencil controllable

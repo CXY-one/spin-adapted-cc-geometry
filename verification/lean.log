@@ -1,7 +1,7 @@
 > lake exe cache get
 No files to download
 Decompressing 6641 file(s)
-Unpacked in 167 ms
+Unpacked in 146 ms
 Completed successfully!
 > lake --wfail build
 ✔ [6656/6658] Built SixOrbital
@@ -26,3 +26,6 @@ Build completed successfully.
 'SpinAdaptedCC.mixedPlaneDet' depends on axioms: [propext, Classical.choice, Quot.sound]
 'SpinAdaptedCC.exceptionalSection' depends on axioms: [propext, Quot.sound]
 'SpinAdaptedCC.sixDegreeArithmetic' depends on axioms: [propext]
+'SpinAdaptedCC.tripleSumObstruction' depends on axioms: [propext, Quot.sound]
+'SpinAdaptedCC.scalarOfTwoSquares' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpinAdaptedCC.physicalBoundaryArithmetic' does not depend on any axioms

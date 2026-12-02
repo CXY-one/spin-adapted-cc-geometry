@@ -182,7 +182,8 @@ def check_hyperplane(model):
     raise AssertionError('missing transverse quadratic obstruction')
 
 
-def check_physical_infinity(model):
+def paired_quadruple_coordinates(model):
+    """Map products of virtual Plücker coordinates to the quadruple word basis."""
     pairs = list(combinations(range(2, 6), 2))
     terms = monomials(6, 2)
     paired = sp.zeros(len(model.dets), len(terms))
@@ -198,6 +199,14 @@ def check_physical_infinity(model):
     plucker = w[0]*w[5] - w[1]*w[4] + w[2]*w[3]
     residual = (model.basis[:, 37:]*coordinates - paired)*squares
     assert all(sp.rem(v, plucker, *w) == 0 for v in residual)
+    return pairs, terms, coordinates
+
+
+def check_physical_infinity(model):
+    _, terms, coordinates = paired_quadruple_coordinates(model)
+    w = sp.symbols('w:6')
+    squares = sp.Matrix([w[i]*w[j] for i, j in terms])
+    plucker = w[0]*w[5] - w[1]*w[4] + w[2]*w[3]
 
     # Columns of the adjoint lowering action on the coordinate paired state.
     y = coordinates[:, 0]
