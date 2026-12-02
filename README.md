@@ -1,6 +1,8 @@
 # Spin-Adapted Coupled Cluster Geometry: Complete Intersection Threshold, Excess Intersection, and Exact CC Degrees
 
-> **Resolving the core algebraic-geometric gaps left open by Faulstich–Sverrisdóttir ([arXiv:2601.16646](https://arxiv.org/abs/2601.16646), *Algebraic Geometry for Spin-Adapted Coupled Cluster Theory*)**: complete classification of four-electron spin-adapted CCD complete intersections ($m \in \{4,5\}$ vs. $m \ge 6$), exact derivation of the physical RCCD degrees **20** and **998** (including the excess rational quartic curve at infinite energy), and general finite localization formulas for spin-adapted CCS ($\nu_2(\mathrm{Gr}(k,m))$) for all $1 \le k < m$.
+For four-electron singlets, the RCCD truncation variety is a complete intersection exactly at four and five spatial orbitals. The corresponding physical root counts are **20** and **998**. The repository also gives finite formulas for spin-adapted singles (RCCS) for every $1 \le k < m$. [Faulstich and Sverrisdóttir’s spin-adapted model](https://arxiv.org/abs/2601.16646v3)
+
+**At six spatial orbitals the RCCD truncation variety has projective degree 722,024.** The generic dense symmetric and $H_{04}=0$ block models have **13,280,615** and **12,558,592** affine roots, respectively. For generic physical two-body integrals, the exact count remains open within the certified bounds $17{,}469 \le N_{\mathrm{phys}} \le 12{,}557{,}300$. [Six-orbital results, proofs and reproduction commands](RELEASE_NOTES.md)
 
 **Coupled-Cluster Algebraic Geometry Trilogy:**
 [Spin-Orbital Four-Electron CCD (FGNP, arXiv:2602.16580v2)](https://github.com/CXY-one/four-electron-ccd-conjectures) · [Grassmannian Graph Ideals (BSS, arXiv:2310.15474)](https://github.com/CXY-one/bss-conjecture-14) · **Spin-Adapted RCCD & RCCS (this repository)**

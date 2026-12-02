@@ -1,6 +1,8 @@
 # 自旋适配耦合簇的代数几何：完全交临界点、过剩相交与精确 CC Degree
 
-> **回应 Faulstich–Sverrisdóttir（[arXiv:2601.16646](https://arxiv.org/abs/2601.16646)，*Algebraic Geometry for Spin-Adapted Coupled Cluster Theory*）留下的核心理论空白**：完整确定四电子自旋适配 CCD 截断簇何时构成完全交（仅在 $m = 4, 5$ 成立，到 $m = 6$ 即已失效）；从几何上严格推导出原文表 1 中的物理 RCCD 解数 **20** 与 **998**，查明五轨道凭空消失的 26 个解源自能量无穷远处的一条有理四次曲线；并对任意 $1 \le k < m$ 给出自旋适配 CCS（$\nu_2(\mathrm{Gr}(k,m))$）的双口径精确求和公式。
+对四电子单态，RCCD 截断簇恰在四、五个空间轨道时为完全交，对应的物理二体 RCCD 解数分别为 **20** 和 **998**。对于单激发模型 RCCS，本仓库还给出了适用于任意 $1 \le k < m$ 的有限求和公式。[Faulstich 与 Sverrisdóttir 的自旋适配模型](https://arxiv.org/abs/2601.16646v3)
+
+**六个空间轨道时，RCCD 截断簇的射影次数为 722,024。** 一般稠密对称模型和仅设 $H_{04}=0$ 的一般分块模型分别有 **13,280,615** 和 **12,558,592** 个仿射根。一般物理二体模型的精确解数仍待确定，现有证书给出 $17{,}469 \le N_{\mathrm{phys}} \le 12{,}557{,}300$。[六轨道成果、证明与复现命令](RELEASE_NOTES.md)
 
 **耦合簇代数几何三部曲**：
 [无自旋四电子 CCD（FGNP，arXiv:2602.16580v2）](https://github.com/CXY-one/four-electron-ccd-conjectures) · [Grassmannian 图理想（BSS，arXiv:2310.15474）](https://github.com/CXY-one/bss-conjecture-14) · **自旋适配 RCCD 与 RCCS（本仓库）**
